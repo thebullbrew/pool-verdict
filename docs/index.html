@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pool Verdict — What a Backyard Pool Really Costs Per Swim</title>
+<meta name="description" content="Pool judge for homeowners: install, deck, upkeep, insurance and heating vs resale lift — true cost per swim, break-even premium, and a gold-seal verdict.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#140E07">
+<style>
+:root{--bg:#140E07;--surface:#1F1509;--text:#F4EDDE;--accent:#C6A052;--accent2:#5C3F22;--muted:#B8A888;--line:#3A2A16;--good:#8FB573;--bad:#D07A5A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-size:12px;text-align:center;margin-top:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;text-align:center;margin:10px 0 8px;text-transform:uppercase;letter-spacing:.02em}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:720px;margin:0 auto 18px}
+.rule{height:3px;background:var(--accent);margin:18px 0;box-shadow:0 6px 0 -3px var(--accent2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px;border-radius:4px}
+.card h2{margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+input,select{width:100%;padding:11px;background:#120B04;color:var(--text);border:1px solid var(--line);border-radius:3px;font-size:16px;font-family:inherit}
+button{background:var(--accent);color:#140E07;border:0;padding:12px 16px;font-weight:700;cursor:pointer;border-radius:3px;font-family:inherit;text-transform:uppercase;letter-spacing:.06em}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.seal{width:168px;height:168px;border-radius:50%;border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:10px auto;padding:12px;background:radial-gradient(circle,#2A1D0C,#1F1509);color:var(--accent)}
+.seal b{font-size:19px;line-height:1.1;text-transform:uppercase}.seal span{font-size:12px;color:var(--muted);margin-top:6px}
+.hero{font-size:clamp(36px,6vw,54px);color:var(--accent);text-align:center;line-height:1;margin:8px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kpi{background:#120B04;border:1px solid var(--line);padding:12px}.kpi b{display:block;font-size:22px;color:var(--text)}.kpi span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.bar{display:flex;height:22px;overflow:hidden;border:1px solid var(--line);margin:10px 0}.bar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--accent);text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.presets button{padding:8px 10px;font-size:12px}
+.small{font-size:13px;color:var(--muted)} .row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+.saved{margin-top:10px;font-size:14px}.saved div{border-bottom:1px solid var(--line);padding:8px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+</style></head>
+<body><div class="wrap">
+<div class="eyebrow">The Bull Brew · Daily Tool № 77</div>
+<h1>The Pool Verdict</h1>
+<p class="sub">A pool salesman quotes the hole in the ground. This court counts the deck, the fence, the chemicals, the heater, the insurance — and the only cheque that ever comes back: the resale lift.</p>
+<div class="rule"></div>
+<div class="presets" id="presets"></div>
+<div class="cols">
+<section class="card"><h2>Ⅰ — The Build</h2>
+<label>Home value today ($)</label><input id="homeValue" type="number" value="485000">
+<label>Pool install quote ($)</label><input id="install" type="number" value="88000">
+<label>Deck / patio extra ($)</label><input id="deck" type="number" value="14000">
+<label>Fence, permits &amp; landscaping ($)</label><input id="soft" type="number" value="6000">
+<label>Expected resale lift (% of home value)</label><input id="premium" type="number" step="0.1" value="6">
+<label>Years you will own it</label><input id="hold" type="number" value="10">
+</section>
+<section class="card"><h2>Ⅱ — The Carry</h2>
+<label>Maintenance &amp; repairs / year ($)</label><input id="maint" type="number" value="3400">
+<label>Utilities &amp; heating / year ($)</label><input id="utils" type="number" value="1900">
+<label>Insurance uplift / year ($)</label><input id="ins" type="number" value="650">
+<label>Use days per year (honest count)</label><input id="days" type="number" value="55">
+<label>Club / community pool cost / year ($)</label><input id="club" type="number" value="1400">
+<label>Annual cost escalation (%)</label><input id="esc" type="number" step="0.1" value="3">
+</section>
+</div>
+<div class="cols" style="margin-top:16px">
+<section class="card"><h2>The Verdict</h2><div class="seal"><b id="seal">—</b><span id="sealSub">Enter your numbers</span></div><div class="hero" id="costPerDay">$—</div><p style="text-align:center" class="small">true cost per use day, after resale lift</p><p id="verdictText"></p></section>
+<section class="card"><h2>The Ledger</h2><div id="ledger"></div>
+<div class="bar" id="bar"></div><p class="small">Gold = upfront build · Walnut = years of carry · Pale = resale lift credited back</p>
+<div class="kpis">
+<div class="kpi"><b id="netCost">—</b><span>Net cost over hold</span></div>
+<div class="kpi"><b id="recovery">—</b><span>Resale recovery of build</span></div>
+<div class="kpi"><b id="bePremium">—</b><span>Break-even resale lift</span></div>
+<div class="kpi"><b id="beDays">—</b><span>Use days/yr for $75/day</span></div>
+</div></section>
+</div>
+<section class="card" style="margin-top:16px"><h2>Sensitivity — Resale Lift Changes Everything</h2><div id="sens"></div>
+<p class="small">Break-even lift is the resale premium that would bring your cost down to $75 per use day — a fair club-day price. If your market will not pay it, the pool is a lifestyle purchase. Price it as one, eyes open.</p>
+<div class="row"><button id="saveBtn">Save case</button><button class="secondary" id="copyBtn">Copy summary</button></div><div class="saved" id="saved"></div></section>
+<footer>No-HOA filter still applies to the house. A pool does not fix a bad lot, and it never pays rent. · All math runs locally.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString();
+const PRESETS={
+'Suburban Family':{homeValue:485000,install:88000,deck:14000,soft:6000,premium:6,hold:10,maint:3400,utils:1900,ins:650,days:55,club:1400,esc:3},
+'Warm-Climate Daily Use':{homeValue:520000,install:95000,deck:16000,soft:7000,premium:8,hold:12,maint:3600,utils:2400,ins:700,days:140,club:1800,esc:3},
+'Luxury Flip':{homeValue:850000,install:145000,deck:32000,soft:12000,premium:7,hold:3,maint:4200,utils:2600,ins:900,days:30,club:2500,esc:3},
+'Rental Premium Play':{homeValue:390000,install:72000,deck:9000,soft:5000,premium:5,hold:8,maint:4800,utils:2100,ins:800,days:40,club:1200,esc:3.5}
+};
+function vals(){let o={};['homeValue','install','deck','soft','premium','hold','maint','utils','ins','days','club','esc'].forEach(k=>o[k]=parseFloat($(k).value)||0);return o}
+function calc(v){
+ const upfront=v.install+v.deck+v.soft;
+ let carry=0; const annual=v.maint+v.utils+v.ins;
+ for(let y=0;y<v.hold;y++) carry+=annual*Math.pow(1+v.esc/100,y);
+ const lift=v.homeValue*v.premium/100;
+ const total=upfront+carry, net=total-lift, totalDays=Math.max(1,v.days*v.hold);
+ const cpd=net/totalDays, recovery=upfront?lift/upfront*100:0;
+ const clubTotal=v.club*v.hold;
+ const neededLift=Math.max(0,total-75*totalDays);
+ const bePremium=v.homeValue?neededLift/v.homeValue*100:0;
+ const beDays=net>0?Math.ceil((net/75)/Math.max(1,v.hold)):0;
+ let seal,sub;
+ if(net<=0){seal='BUILD IT';sub='Resale covers the whole bill'}
+ else if(cpd>220){seal='LIFESTYLE TAX';sub=money(cpd)+' a day is not an investment'}
+ else if(cpd>140){seal='SKIP IT';sub='The club wins by a mile'}
+ else if(cpd>80){seal='CLOSE CALL';sub='Lifestyle math, honestly priced'}
+ else {seal='BUILD IT';sub='Heavy use earns the hole in the ground'}
+ return {upfront,carry,annual,lift,total,net,totalDays,cpd,recovery,clubTotal,bePremium,beDays,seal,sub};
+}
+function render(){
+ const v=vals(),r=calc(v);
+ $('seal').textContent=r.seal;$('sealSub').textContent=r.sub;
+ $('costPerDay').textContent=money(r.cpd);
+ $('netCost').textContent=money(r.net);$('recovery').textContent=r.recovery.toFixed(0)+'%';
+ $('bePremium').textContent=r.bePremium.toFixed(1)+'%';$('beDays').textContent=r.beDays+' days';
+ $('verdictText').textContent=r.seal==='LIFESTYLE TAX'?'You are not buying an asset. You are pre-paying for private swim days at resort prices — fine, if you say it out loud first.':r.seal==='BUILD IT'?'The use is real and the resale lift does its share. Build it — and photograph every stage for the future buyer file.':r.seal==='SKIP IT'?'Join the club, bank the difference, and let someone else maintain the water. The math is not close.':'This sits on the line. Decide on lifestyle, not on a fantasy resale number — and get a second install quote before you sign.';
+ $('ledger').innerHTML='<table><tr><th>Item</th><th>Amount</th></tr>'+
+ '<tr><td>Upfront build (install + deck + fence/permits)</td><td>'+money(r.upfront)+'</td></tr>'+
+ '<tr><td>Carry over '+v.hold+' yrs (maint + utilities + insurance, escalated)</td><td>'+money(r.carry)+'</td></tr>'+
+ '<tr><td>Club alternative over hold</td><td>'+money(r.clubTotal)+'</td></tr>'+
+ '<tr><td>Resale lift credited back</td><td>−'+money(r.lift)+'</td></tr>'+
+ '<tr><td><b>Net cost</b></td><td><b>'+money(r.net)+'</b></td></tr></table>';
+ const tot=Math.max(1,r.total); const up=r.upfront/tot*100, ca=r.carry/tot*100, li=Math.min(100,r.lift/tot*100);
+ $('bar').innerHTML='<i style="width:'+up+'%;background:#C6A052"></i><i style="width:'+ca+'%;background:#5C3F22"></i><i style="width:'+li+'%;background:#F4EDDE"></i>';
+ let rows='<table><tr><th>Resale lift</th><th>Net cost</th><th>Cost / use day</th></tr>';
+ [0,2,4,6,8,10,12].forEach(p=>{let vv=Object.assign({},v,{premium:p});let rr=calc(vv);rows+='<tr'+(p===v.premium?' style="color:#C6A052"':'')+'><td>'+p+'%</td><td>'+money(rr.net)+'</td><td>'+money(rr.cpd)+'</td></tr>'});
+ $('sens').innerHTML=rows+'</table>';
+ renderSaved();
+}
+function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('pool-verdict')||'[]')}catch(e){}$('saved').innerHTML=arr.map((s,i)=>'<div><b>'+s.seal+'</b> — '+money(s.cpd)+'/day · net '+money(s.net)+' · '+s.days+' days/yr <button class="secondary" data-del="'+i+'" style="padding:4px 8px">Delete</button></div>').join('');document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.del,1);localStorage.setItem('pool-verdict',JSON.stringify(arr));renderSaved()})}
+$('saveBtn').onclick=()=>{const v=vals(),r=calc(v);let arr=[];try{arr=JSON.parse(localStorage.getItem('pool-verdict')||'[]')}catch(e){}arr.push({seal:r.seal,cpd:r.cpd,net:r.net,days:v.days});localStorage.setItem('pool-verdict',JSON.stringify(arr));renderSaved()};
+$('copyBtn').onclick=()=>{const v=vals(),r=calc(v);const t='The Pool Verdict: '+r.seal+' — '+money(r.cpd)+' per use day, net '+money(r.net)+' over '+v.hold+' years. Upfront '+money(r.upfront)+', carry '+money(r.carry)+', resale lift '+money(r.lift)+' ('+r.recovery.toFixed(0)+'% recovery). Break-even lift for $75/day: '+r.bePremium.toFixed(1)+'%.';navigator.clipboard&&navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied';setTimeout(()=>$('copyBtn').textContent='Copy summary',1200)};
+Object.keys(PRESETS).forEach(name=>{let b=document.createElement('button');b.className='secondary';b.textContent=name;b.onclick=()=>{let p=PRESETS[name];Object.keys(p).forEach(k=>$(k).value=p[k]);render()};$('presets').appendChild(b)});
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script></body></html>
